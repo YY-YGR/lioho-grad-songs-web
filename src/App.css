@@ -1,0 +1,344 @@
+/* 青春筆記本風格的網點背景 */
+body {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+  background-size: 24px 24px;
+  color: #334155;
+  font-family: 'Nunito', '微軟正黑體', 'PingFang TC', sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* 頭部區塊與手帳貼紙 */
+.header-section {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  padding-top: 20px;
+}
+
+.sticker {
+  position: absolute;
+  padding: 6px 12px;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #1e293b;
+  box-shadow: 2px 2px 0px #1e293b;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.sticker-1 {
+  top: -10px;
+  left: 5%;
+  background-color: #fbcfe8;
+  transform: rotate(-15deg);
+}
+
+.sticker-2 {
+  bottom: 0px;
+  right: 2%;
+  background-color: #bbf7d0;
+  transform: rotate(12deg);
+}
+
+.sticker-3 {
+  top: 30px;
+  right: 8%;
+  background-color: #bfdbfe;
+  transform: rotate(25deg);
+}
+
+/* 活潑的貼紙風格標題 */
+.title {
+  display: inline-block;
+  font-size: 2.2rem;
+  color: #1e293b;
+  background-color: #fde047;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 3px solid #1e293b;
+  box-shadow: 4px 4px 0px #1e293b;
+  transform: rotate(-2deg);
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- 精緻化畢業副本成就獎章 --- */
+.graduation-honor-badge {
+  display: inline-flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 3px solid #1e293b;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px #1e293b;
+  overflow: hidden;
+  transform: rotate(1deg);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-top: 15px;
+  text-align: left;
+  max-width: 320px;
+  cursor: default;
+  position: relative;
+  z-index: 2;
+}
+
+.graduation-honor-badge:hover {
+  transform: rotate(-1deg) translateY(-4px) scale(1.02);
+  box-shadow: 8px 8px 0px #1e293b;
+}
+
+.badge-header {
+  background: #1e293b;
+  color: #fbbf24;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #1e293b;
+}
+
+.badge-crown {
+  margin-right: 6px;
+  font-size: 1.1rem;
+}
+
+.badge-body {
+  background: linear-gradient(135deg, #fef08a, #fde047);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-body-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.main-text {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #1e293b;
+}
+
+.sub-text {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #475569;
+}
+
+.badge-rocket {
+  font-size: 2.2rem;
+  margin-left: 12px;
+  animation: floatRocket 3s ease-in-out infinite;
+  filter: drop-shadow(2px 2px 0px rgba(30, 41, 59, 0.2));
+}
+
+@keyframes floatRocket {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(8deg); }
+}
+
+/* 歌曲列表區塊 */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.song-card {
+  background-color: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.song-card:hover {
+  transform: translateY(-4px);
+  border-color: #60a5fa;
+  box-shadow: 0 8px 15px rgba(96, 165, 250, 0.2);
+}
+
+.song-card.expanded {
+  border-color: #3b82f6;
+  box-shadow: 0 6px 0px #3b82f6;
+  transform: translateY(-2px);
+}
+
+.song-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.year-badge {
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 12px;
+  margin-right: 16px;
+  border: 2px solid #1e3a8a;
+  box-shadow: 2px 2px 0px #1e3a8a;
+}
+
+.song-card.expanded .year-badge {
+  background-color: #ef4444;
+  border-color: #7f1d1d;
+  box-shadow: 2px 2px 0px #7f1d1d;
+}
+
+.song-info {
+  flex-grow: 1;
+}
+
+.song-info h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.3rem;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.song-info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.expand-icon {
+  font-size: 1.2rem;
+  color: #94a3b8;
+}
+
+.song-details {
+  padding: 0 20px 20px 20px;
+  border-top: 2px dashed #e2e8f0;
+  margin-top: 5px;
+  padding-top: 15px;
+  cursor: default;
+}
+
+.description {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #334155;
+  font-weight: bold;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin-bottom: 15px;
+  border: 3px solid #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.no-video {
+  text-align: center;
+  padding: 30px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  font-weight: bold;
+  border: 2px dashed #cbd5e1;
+}
+
+.yt-link {
+  display: inline-block;
+  background-color: #ef4444;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  border: 2px solid #7f1d1d;
+  box-shadow: 2px 2px 0px #7f1d1d;
+}
+
+.yt-link:hover {
+  background-color: #dc2626;
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px #7f1d1d;
+}
+
+/* --- 手機版專屬優化 (Mobile Responsive) --- */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 15px;
+  }
+  
+  .title {
+    font-size: 1.6rem;
+    padding: 8px 16px;
+  }
+  
+  .sticker {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  .sticker-1 { left: 0%; top: -5px; }
+  .sticker-3 { right: -5px; }
+
+  .graduation-honor-badge {
+    max-width: 280px;
+  }
+
+  .main-text {
+    font-size: 1rem;
+  }
+
+  .sub-text {
+    font-size: 0.75rem;
+  }
+
+  .song-header {
+    padding: 12px 15px;
+  }
+  
+  .year-badge {
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    margin-right: 12px;
+  }
+  
+  .song-info h2 {
+    font-size: 1.1rem;
+  }
+  
+  .song-info p {
+    font-size: 0.8rem;
+  }
+}
