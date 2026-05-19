@@ -83,7 +83,7 @@ const songData = [
     year: 2026,
     songName: "Last Party",
     batch: "高中部第 66 屆 / 國中部第 23 屆",
-    youtubeUrl: "https://www.youtube.com/watch?v=UNvBYoo3xuE",
+    youtubeUrl: "",
     description: "2026 年六和高中畢業歌"
   }
 ];
@@ -110,7 +110,7 @@ function App() {
       {/* 頭部區塊：加入手帳貼紙元素 */}
       <div className="header-section">
         <div className="sticker sticker-1">🎓 青春無敵</div>
-        <div className="sticker sticker-2">🎸 狂飆那年</div>
+
         <div className="sticker sticker-3">✨ 我們的歌</div>
         
         <h1 className="title">六和高中歷屆畢業歌</h1>
