@@ -83,8 +83,8 @@ const songData = [
     year: 2026,
     songName: "Last Party",
     batch: "高中部第 66 屆 / 國中部第 23 屆",
-    youtubeUrl: "",
-    description: "2026 年六和高中畢業歌（待上傳）"
+    youtubeUrl: "https://www.youtube.com/watch?v=UNvBYoo3xuE",
+    description: "2026 年六和高中畢業歌"
   }
 ];
 
