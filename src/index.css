@@ -305,18 +305,33 @@ body {
     padding: 20px 15px;
   }
   
+  /* 將整個頭部區域往上撐開，給貼紙空間 */
+  .header-section {
+    padding-top: 40px; 
+  }
+
   .title {
-    font-size: 1.6rem;
+    font-size: 1.5rem; /* 縮小字體避免在小螢幕太擁擠 */
     padding: 8px 16px;
+    margin-top: 10px; /* 把標題稍微往下推 */
   }
   
   .sticker {
     font-size: 0.75rem;
     padding: 4px 8px;
+    z-index: 3; /* 將貼紙層級拉高到標題之上 */
   }
 
-  .sticker-1 { left: 0%; top: -5px; }
-  .sticker-3 { right: -5px; }
+  /* 重新調整貼紙的 XY 座標 */
+  .sticker-1 { 
+    left: 2%; 
+    top: 5px; 
+  }
+  
+  .sticker-3 { 
+    right: 0%; 
+    top: 25px; 
+  }
 
   .nfc-success-badge {
     max-width: 320px;
