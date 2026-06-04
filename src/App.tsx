@@ -46,7 +46,7 @@ const songData = [
   },
   {
     year: 2021,
-    songName: "",
+    songName: "暫無資料", 
     batch: "高中部第 61 屆 / 國中部第 18 屆",
     youtubeUrl: "",
     description: "2021 年六和高中畢業歌",
@@ -83,13 +83,14 @@ const songData = [
     year: 2026,
     songName: "Last Party",
     batch: "高中部第 66 屆 / 國中部第 23 屆",
-    youtubeUrl: "https://www.youtube.com/watch?v=lfgK5KljxNI&list=RDlfgK5KljxNI&start_radio=1",
+    youtubeUrl: "https://www.youtube.com/watch?v=lfgK5KljxNI", 
     description: "2026 年六和高中畢業歌"
   }
 ];
 
 function App() {
   const [expandedYear, setExpandedYear] = useState<number | null>(null);
+  
   const sortedSongs = [...songData].sort((a, b) => b.year - a.year);
 
   const toggleCard = (year: number) => {
@@ -98,11 +99,9 @@ function App() {
 
   const getYoutubeId = (url: string | null) => {
     if (!url) return null;
-    const splitUrl = url.split('v=');
-    if (splitUrl.length > 1) {
-      return splitUrl[1].split('&')[0];
-    }
-    return null;
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return (match && match[2].length === 11) ? match[2] : null;
   };
 
   return (
@@ -110,7 +109,6 @@ function App() {
       {/* 頭部區塊：加入手帳貼紙元素 */}
       <div className="header-section">
         <div className="sticker sticker-1">🎓 青春無敵</div>
-
         <div className="sticker sticker-3">✨ 我們的歌</div>
         
         <h1 className="title">六和高中歷屆畢業歌</h1>
@@ -131,6 +129,7 @@ function App() {
         </div>
       </div>
       
+      {/* 歌曲列表區塊 */}
       <div className="song-list">
         {sortedSongs.map((song) => {
           const isExpanded = expandedYear === song.year;
@@ -145,16 +144,20 @@ function App() {
               <div className="song-header">
                 <div className="year-badge">{song.year}</div>
                 <div className="song-info">
-                  <h2>{song.songName}</h2>
+                  <h2>{song.songName || "敬請期待"}</h2>
                   <p>{song.batch}</p>
                 </div>
-                <div className="expand-icon">
+                <div className="expand-icon" aria-label={isExpanded ? "收合" : "展開"}>
                   {isExpanded ? '▲' : '▼'}
                 </div>
               </div>
 
+              {/* 展開後的內容細節 */}
               {isExpanded && (
-                <div className="song-details" onClick={(e) => e.stopPropagation()}>
+                <div 
+                  className="song-details" 
+                  onClick={(e) => e.stopPropagation()} 
+                >
                   <p className="description">{song.description}</p>
                   
                   {ytId ? (
@@ -185,6 +188,27 @@ function App() {
             </div>
           );
         })}
+      </div>
+
+      {/* 意見箱區塊 */}
+      <div className="feedback-section">
+        <div className="feedback-badge">
+          <div className="badge-header">
+            <span>📮 分享你的想法</span>
+          </div>
+          <div className="badge-body">
+            <div className="badge-body-text">
+              <span className="main-text">有什麼建議想說嗎？</span>
+              <span className="sub-text">歡迎寫信告訴我們，讓我們把畢業歌時光機做得更好！</span>
+            </div>
+            <a 
+              href="mailto:yy.csie.08@gmail.com?subject=六和高中畢業歌時光機 - 意見回饋" 
+              className="email-button"
+            >
+              寫信給我們 ➔
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

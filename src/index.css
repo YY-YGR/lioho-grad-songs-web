@@ -1,3 +1,8 @@
+/* 將平滑滾動交給 CSS 處理，提升效能 */
+html {
+  scroll-behavior: smooth;
+}
+
 /* 青春筆記本風格的網點背景 */
 body {
   background-color: #f8fafc;
@@ -8,6 +13,8 @@ body {
   margin: 0;
   padding: 40px 20px;
   overflow-x: hidden;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .container {
@@ -37,6 +44,13 @@ body {
   box-shadow: 2px 2px 0px #1e293b;
   z-index: 1;
   white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.2s;
+  cursor: pointer;
+}
+
+.sticker:hover {
+  transform: scale(1.1) rotate(0deg); 
+  z-index: 10;
 }
 
 .sticker-1 {
@@ -76,7 +90,8 @@ body {
   z-index: 2;
 }
 
-/* --- NFC 掃描成功解鎖徽章 --- */
+/* --- 共用徽章基礎樣式 (Neobrutalism 風格) --- */
+.graduation-honor-badge,
 .nfc-success-badge {
   display: inline-flex;
   flex-direction: column;
@@ -89,36 +104,48 @@ body {
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   margin-top: 15px;
   text-align: left;
-  max-width: 380px;
   cursor: default;
   position: relative;
   z-index: 2;
 }
 
+.graduation-honor-badge { max-width: 320px; }
+.nfc-success-badge { max-width: 380px; }
+
+.graduation-honor-badge:hover,
 .nfc-success-badge:hover {
   transform: rotate(-1deg) translateY(-4px) scale(1.02);
   box-shadow: 8px 8px 0px #1e293b;
 }
 
 .badge-header {
-  background: #1e293b;
-  color: #4ade80; /* 亮綠色象徵感應成功 */
   padding: 6px 12px;
   display: flex;
   align-items: center;
-  font-size: 0.9rem;
   font-weight: 900;
   letter-spacing: 1px;
   border-bottom: 3px solid #1e293b;
+  background: #1e293b;
 }
 
-.badge-nfc-icon {
-  margin-right: 8px;
+/* 畢業徽章專屬色系 */
+.graduation-honor-badge .badge-header { color: #fbbf24; font-size: 0.85rem; }
+.graduation-honor-badge .badge-body {
+  background: linear-gradient(135deg, #fef08a, #fde047);
+}
+
+/* NFC 徽章專屬色系 */
+.nfc-success-badge .badge-header { color: #4ade80; font-size: 0.9rem; }
+.nfc-success-badge .badge-body {
+  background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
+}
+
+.badge-crown, .badge-nfc-icon {
+  margin-right: 6px;
   font-size: 1.1rem;
 }
 
 .badge-body {
-  background: linear-gradient(135deg, #a7f3d0, #6ee7b7); /* 帶有科技感與成功的薄荷綠漸層 */
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -132,25 +159,40 @@ body {
 }
 
 .main-text {
-  font-size: 1.15rem;
+  font-size: 1.1rem; 
   font-weight: 900;
-  color: #064e3b;
   margin: 0;
 }
 
 .sub-text {
-  font-size: 0.85rem;
+  font-size: 0.8rem; 
   font-weight: 800;
-  color: #047857;
   margin: 0;
 }
 
-/* 旋轉的光碟動畫 */
+.graduation-honor-badge .main-text { color: #1e293b; }
+.graduation-honor-badge .sub-text { color: #475569; }
+.nfc-success-badge .main-text { color: #064e3b; }
+.nfc-success-badge .sub-text { color: #047857; }
+
+/* 裝飾動畫 */
+.badge-rocket {
+  font-size: 2.2rem;
+  margin-left: 12px;
+  animation: floatRocket 3s ease-in-out infinite;
+  filter: drop-shadow(2px 2px 0px rgba(30, 41, 59, 0.2));
+}
+
 .badge-cd-icon {
   font-size: 2.2rem;
   margin-left: 12px;
   animation: spinCD 3s linear infinite;
   filter: drop-shadow(2px 2px 0px rgba(6, 78, 59, 0.2));
+}
+
+@keyframes floatRocket {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(8deg); }
 }
 
 @keyframes spinCD {
@@ -202,6 +244,7 @@ body {
   margin-right: 16px;
   border: 2px solid #1e3a8a;
   box-shadow: 2px 2px 0px #1e3a8a;
+  transition: all 0.2s ease;
 }
 
 .song-card.expanded .year-badge {
@@ -231,6 +274,11 @@ body {
 .expand-icon {
   font-size: 1.2rem;
   color: #94a3b8;
+  transition: transform 0.3s ease;
+}
+
+.song-card.expanded .expand-icon {
+  transform: rotate(180deg);
 }
 
 .song-details {
@@ -246,6 +294,7 @@ body {
   margin-bottom: 15px;
   color: #334155;
   font-weight: bold;
+  line-height: 1.5;
 }
 
 .video-container {
@@ -288,15 +337,90 @@ body {
   font-weight: bold;
   padding: 8px 16px;
   border-radius: 8px;
-  transition: background-color 0.2s;
+  transition: all 0.1s ease; 
   border: 2px solid #7f1d1d;
   box-shadow: 2px 2px 0px #7f1d1d;
 }
 
 .yt-link:hover {
   background-color: #dc2626;
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0px #7f1d1d;
+}
+
+.yt-link:active {
+  transform: translateY(2px) translateX(2px);
+  box-shadow: 0px 0px 0px #7f1d1d; 
+}
+
+/* --- 意見箱區塊樣式 --- */
+.feedback-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+.feedback-badge {
+  display: inline-flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 3px solid #1e293b;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px #1e293b;
+  overflow: hidden;
+  transform: rotate(-1deg);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  width: 100%;
+  text-align: left;
+}
+
+.feedback-badge:hover {
+  transform: rotate(1deg) translateY(-4px);
+  box-shadow: 8px 8px 0px #1e293b;
+}
+
+.feedback-badge .badge-header {
+  background: #1e293b;
+  color: #fbcfe8; 
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #1e293b;
+}
+
+.feedback-badge .badge-body {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.email-button {
+  display: inline-block;
+  background-color: #3b82f6; 
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 900;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 3px solid #1e3a8a;
+  box-shadow: 4px 4px 0px #1e3a8a;
+  transition: all 0.1s ease;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.email-button:hover {
+  background-color: #2563eb;
+}
+
+.email-button:active {
+  transform: translateY(4px) translateX(4px);
+  box-shadow: 0px 0px 0px #1e3a8a; 
 }
 
 /* --- 手機版專屬優化 (Mobile Responsive) --- */
@@ -305,45 +429,30 @@ body {
     padding: 20px 15px;
   }
   
-  /* 將整個頭部區域往上撐開，給貼紙空間 */
   .header-section {
     padding-top: 40px; 
   }
 
   .title {
-    font-size: 1.5rem; /* 縮小字體避免在小螢幕太擁擠 */
+    font-size: 1.5rem; 
     padding: 8px 16px;
-    margin-top: 10px; /* 把標題稍微往下推 */
+    margin-top: 10px; 
   }
   
   .sticker {
     font-size: 0.75rem;
     padding: 4px 8px;
-    z-index: 3; /* 將貼紙層級拉高到標題之上 */
+    z-index: 3; 
   }
 
-  /* 重新調整貼紙的 XY 座標 */
-  .sticker-1 { 
-    left: 2%; 
-    top: 5px; 
-  }
-  
-  .sticker-3 { 
-    right: 0%; 
-    top: 25px; 
-  }
+  .sticker-1 { left: 2%; top: 5px; }
+  .sticker-3 { right: 0%; top: 25px; }
 
-  .nfc-success-badge {
-    max-width: 320px;
-  }
+  .graduation-honor-badge { max-width: 280px; }
+  .nfc-success-badge { max-width: 320px; }
 
-  .main-text {
-    font-size: 1.05rem;
-  }
-
-  .sub-text {
-    font-size: 0.75rem;
-  }
+  .main-text { font-size: 1.05rem; }
+  .sub-text { font-size: 0.75rem; }
 
   .song-header {
     padding: 12px 15px;
@@ -361,5 +470,14 @@ body {
   
   .song-info p {
     font-size: 0.8rem;
+  }
+
+  /* 手機版意見箱微調 */
+  .feedback-badge .badge-body {
+    padding: 15px;
+  }
+  .email-button {
+    font-size: 1rem;
+    padding: 10px 16px;
   }
 }
