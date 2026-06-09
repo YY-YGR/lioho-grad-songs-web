@@ -191,25 +191,27 @@ function App() {
       </div>
 
       {/* 意見箱區塊 */}
-      <div className="feedback-section">
-        <div className="feedback-badge">
-          <div className="badge-header">
-            <span>📮 分享你的想法</span>
-          </div>
-          <div className="badge-body">
-            <div className="badge-body-text">
-              <span className="main-text">有什麼建議想說嗎？</span>
-              <span className="sub-text">歡迎寫信告訴我們，讓我們把畢業歌時光機做得更好！</span>
-            </div>
-            <a 
-              href="mailto:yy.csie.08@gmail.com?subject=六和高中畢業歌時光機 - 意見回饋" 
-              className="email-button"
-            >
-              寫信給我們 ➔
-            </a>
-          </div>
-        </div>
+<div className="feedback-section">
+  <div className="feedback-badge">
+    <div className="badge-header">
+      <span>📮 分享你的想法</span>
+    </div>
+    <div className="badge-body">
+      <div className="badge-body-text">
+        <span className="main-text">有什麼建議想說嗎？</span>
+        <span className="sub-text">
+          歡迎寫信告訴我們，或者複製聯絡信箱：<strong>yy.csie.08@gmail.com</strong>
+        </span>
       </div>
+      <a 
+        href="mailto:yy.csie.08@gmail.com?subject=六和高中畢業歌時光機 - 意見回饋" 
+        className="email-button"
+      >
+        寫信給我們 ➔
+      </a>
+    </div>
+  </div>
+</div>
     </div>
   );
 }
