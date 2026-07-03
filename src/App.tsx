@@ -105,7 +105,8 @@ function App() {
   };
 
   return (
-    <div className="container">
+    /* 這裡加上了 class="notranslate" 與 translate="no" 阻擋 Google 翻譯 */
+    <div className="container notranslate" translate="no">
       {/* 頭部區塊：加入手帳貼紙元素 */}
       <div className="header-section">
         <div className="sticker sticker-1">🎓 青春無敵</div>
@@ -191,27 +192,27 @@ function App() {
       </div>
 
       {/* 意見箱區塊 */}
-<div className="feedback-section">
-  <div className="feedback-badge">
-    <div className="badge-header">
-      <span>📮 分享你的想法</span>
-    </div>
-    <div className="badge-body">
-      <div className="badge-body-text">
-        <span className="main-text">有什麼建議想說嗎？</span>
-        <span className="sub-text">
-          歡迎寫信告訴我們，或者複製聯絡信箱：<strong>yy.csie.08@gmail.com</strong>
-        </span>
+      <div className="feedback-section">
+        <div className="feedback-badge">
+          <div className="badge-header">
+            <span>📮 分享你的想法</span>
+          </div>
+          <div className="badge-body">
+            <div className="badge-body-text">
+              <span className="main-text">有什麼建議想說嗎？</span>
+              <span className="sub-text">
+                歡迎寫信告訴我們，或者複製聯絡信箱：<strong>yy.csie.08@gmail.com</strong>
+              </span>
+            </div>
+            <a 
+              href="mailto:yy.csie.08@gmail.com?subject=六和高中畢業歌時光機 - 意見回饋" 
+              className="email-button"
+            >
+              寫信給我們 ➔
+            </a>
+          </div>
+        </div>
       </div>
-      <a 
-        href="mailto:yy.csie.08@gmail.com?subject=六和高中畢業歌時光機 - 意見回饋" 
-        className="email-button"
-      >
-        寫信給我們 ➔
-      </a>
-    </div>
-  </div>
-</div>
     </div>
   );
 }
